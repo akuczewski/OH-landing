@@ -14,13 +14,19 @@ import { useEffect } from "react";
 export default function HomeMotion() {
     useEffect(() => {
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        // Klasy na <html> przeżywają nawigację po stronie klienta (layout się nie przeładowuje).
+        // Bez sprzątania podstrony z data-reveal (np. /cennik) zostają z opacity: 0, a failsafe
+        // nie działa, bo motion-live już jest. Przy powrocie na home skrypt inline się nie odpala,
+        // więc "motion" dokładamy też tutaj.
+        const root = document.documentElement;
+        root.classList.add("motion");
         let revert: (() => void) | undefined;
         let cancelled = false;
 
         Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([{ default: gsap }, { ScrollTrigger }]) => {
             if (cancelled) return;
             gsap.registerPlugin(ScrollTrigger);
-            document.documentElement.classList.add("motion-live");
+            root.classList.add("motion-live");
 
             const ctx = gsap.context(() => {
                 gsap.set("[data-reveal]", { y: 40, autoAlpha: 0 });
@@ -67,6 +73,7 @@ export default function HomeMotion() {
         return () => {
             cancelled = true;
             revert?.();
+            root.classList.remove("motion", "motion-live");
         };
     }, []);
 

@@ -8,8 +8,8 @@ const plans = [
     {
         name: "OH! Club",
         description: "Jadłospis i pierwsze nawyki dopasowane do Ciebie.",
-        monthlyPrice: 49.99,
-        annualPrice: 479.99,
+        monthlyPrice: 39,
+        annualPrice: 249,
         features: [
             "Jadłospis 7-dniowy + lista zakupów",
             "Wymiana posiłków bez limitu",
@@ -23,8 +23,8 @@ const plans = [
     {
         name: "OH! Club Care",
         description: "Pełna elastyczność, wszystko bez limitów.",
-        monthlyPrice: 129.99,
-        annualPrice: 1239.99,
+        monthlyPrice: 129,
+        annualPrice: 699,
         features: [
             "Wszystko z OH! Club",
             "Wymiana nawyku bez limitu",
@@ -37,8 +37,9 @@ const plans = [
     },
 ];
 
+/** 39 → "39", 49.99 → "49,99" (pełne złote bez końcówki ",00"). */
 function formatPrice(value: number): string {
-    return value.toFixed(2).replace(".", ",");
+    return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(".", ",");
 }
 
 /** Realna % oszczędność planu rocznego względem 12× ceny miesięcznej. */
@@ -84,9 +85,9 @@ export default function PricingCards() {
 
             <div className="grid md:grid-cols-2 gap-6 items-stretch max-w-3xl mx-auto">
                 {plans.map((plan) => {
-                    // Przy rocznym planie duża cena to ekwiwalent miesięczny (annualPrice / 12) —
-                    // realna kwota pobierana jednorazowo raz w roku jest podana niżej, małym drukiem.
-                    const displayPrice = billing === "monthly" ? plan.monthlyPrice : plan.annualPrice / 12;
+                    // Przy rocznym planie duża cena to ekwiwalent miesięczny (annualPrice / 12, zaokrąglony
+                    // do pełnych złotych) — realna kwota pobierana raz w roku jest podana niżej, małym drukiem.
+                    const displayPrice = billing === "monthly" ? plan.monthlyPrice : Math.round(plan.annualPrice / 12);
                     const savings = annualSavingsPercent(plan.monthlyPrice, plan.annualPrice);
 
                     return (

@@ -141,7 +141,7 @@ export function CompareSection() {
                         <p className="font-bold">Razem miesięcznie</p>
                         <p className="mt-1">
                             <span className="line-through text-cream/60 mr-3">1250-1400 zł</span>
-                            <span className="font-bold text-2xl text-accent-pink">49,99-129,99 zł</span>
+                            <span className="font-bold text-2xl text-accent-pink">39-129 zł</span>
                         </p>
                     </li>
                 </ul>
@@ -169,7 +169,7 @@ export function CompareSection() {
                             <tr>
                                 <td className="px-4 md:px-6 py-5 bg-white font-bold text-text-dark">Razem miesięcznie</td>
                                 <td className="px-4 md:px-6 py-5 bg-white font-serif font-bold text-xl text-text-dark/60 line-through">1250-1400 zł</td>
-                                <td className="px-4 md:px-6 py-5 bg-primary-green font-serif font-bold text-2xl text-accent-pink">49,99-129,99 zł</td>
+                                <td className="px-4 md:px-6 py-5 bg-primary-green font-serif font-bold text-2xl text-accent-pink">39-129 zł</td>
                             </tr>
                         </tbody>
                     </table>
@@ -201,9 +201,9 @@ export function PlansSection({ consultation, headingAs: Heading = "h2" }: { cons
                     <article data-reveal className="rounded-[1.75rem] bg-white p-7 flex flex-col transition-shadow duration-300 hover:shadow-card">
                         <p className="text-xs font-bold uppercase tracking-[0.15em] text-text-dark/60">OH! Club</p>
                         <p className="font-serif font-bold text-4xl text-primary-green mt-3">
-                            49,99 zł<span className="text-base font-sans font-medium text-text-dark/60">/mies.</span>
+                            39 zł<span className="text-base font-sans font-medium text-text-dark/60">/mies.</span>
                         </p>
-                        <p className="text-sm text-text-dark/60 mt-1">lub 479,99 zł rocznie</p>
+                        <p className="text-sm text-text-dark/60 mt-1">lub 249 zł rocznie (21 zł miesięcznie)</p>
                         <ul className={list}>
                             {["Quiz i plan dopasowany do cyklu", "Jadłospisy, treningi, rytuały", "Dziennik i nawyki", "Baza wiedzy o hormonach"].map((t) => (
                                 <li key={t} className={item}><CheckIcon className="w-4 h-4 mt-1 text-primary-green" /> {t}</li>
@@ -215,9 +215,9 @@ export function PlansSection({ consultation, headingAs: Heading = "h2" }: { cons
                         <Pill tone="solid" className="self-start">Pełna opieka</Pill>
                         <p className="text-xs font-bold uppercase tracking-[0.15em] text-accent-pink mt-4">OH! Club Care</p>
                         <p className="font-serif font-bold text-4xl mt-3">
-                            129,99 zł<span className="text-base font-sans font-medium text-cream/70">/mies.</span>
+                            129 zł<span className="text-base font-sans font-medium text-cream/70">/mies.</span>
                         </p>
-                        <p className="text-sm text-cream/70 mt-1">lub 1239,99 zł rocznie</p>
+                        <p className="text-sm text-cream/70 mt-1">lub 699 zł rocznie (58 zł miesięcznie)</p>
                         <ul className={list}>
                             {["Wszystko z OH! Club", "Czat z ekspertem OH! Club Care", "30% zniżki na konsultacje online"].map((t) => (
                                 <li key={t} className={item}><CheckIcon className="w-4 h-4 mt-1 text-accent-pink" /> {t}</li>

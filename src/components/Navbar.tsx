@@ -9,6 +9,7 @@ import SocialLinks from "./SocialLinks";
 const NAV_LINKS = [
     { href: "/", label: "Home" },
     { href: "/tworcy", label: "Twórcy" },
+    { href: "/baza-wiedzy", label: "Baza wiedzy" },
     { href: "/cennik", label: "Cennik" },
     { href: "/konsultacje", label: "Konsultacje" },
 ] as const;

@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       { source: "/nowy-landing", destination: "/", permanent: true },
       // Zakładka "Aplikacja" usunięta: jej treść jest na stronie głównej.
       { source: "/aplikacja", destination: "/", permanent: true },
+      // Baza wiedzy: listy artykułów i przepisów to jedna strona z filtrem.
+      { source: "/baza-wiedzy/artykuly", destination: "/baza-wiedzy?typ=artykuly", permanent: false },
+      { source: "/baza-wiedzy/przepisy", destination: "/baza-wiedzy?typ=przepisy", permanent: false },
+      { source: "/przepisy", destination: "/baza-wiedzy?typ=przepisy", permanent: false },
     ];
   },
 };

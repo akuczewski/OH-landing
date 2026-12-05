@@ -59,7 +59,18 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode {
 
 const P_CLS = "leading-relaxed text-stone-600 mb-1.5";
 
-export default function Prose({ children }: { children: string }) {
+// variant "article": śródtytuły (## oraz linie w całości pogrubione) jako prawdziwe <h2>/<h3>,
+// czyli poprawna hierarchia nagłówków dla SEO na stronach bazy wiedzy.
+export default function Prose({
+    children,
+    className = "text-[0.95rem]",
+    variant = "default",
+}: {
+    children: string;
+    className?: string;
+    variant?: "default" | "article";
+}) {
+    const article = variant === "article";
     if (!children) return null;
 
     const lines = preprocess(children).split("\n");
@@ -127,6 +138,19 @@ export default function Prose({ children }: { children: string }) {
                     {line.slice(2)}
                 </h3>,
             );
+        } else if (article && (line.startsWith("## ") || /^\*\*([^*]+)\*\*:?$/.test(line))) {
+            const text = line.startsWith("## ") ? line.slice(3).replace(/\*\*/g, "") : line.replace(/^\*\*|\*\*:?$/g, "");
+            nodes.push(
+                <h2 key={key} className="font-serif font-bold text-2xl md:text-[1.65rem] leading-snug text-primary-green mt-10 mb-3 first:mt-0">
+                    {text}
+                </h2>,
+            );
+        } else if (article && line.startsWith("### ")) {
+            nodes.push(
+                <h3 key={key} className="font-semibold text-xl text-stone-800 mt-7 mb-2 first:mt-0">
+                    {line.slice(4).replace(/\*\*/g, "")}
+                </h3>,
+            );
         } else if (line.startsWith("## ")) {
             nodes.push(
                 <h3 key={key} className="font-semibold text-lg text-stone-800 mt-6 mb-2 first:mt-0">
@@ -174,5 +198,5 @@ export default function Prose({ children }: { children: string }) {
 
     flushList();
 
-    return <div className="text-[0.95rem]">{nodes}</div>;
+    return <div className={className}>{nodes}</div>;
 }

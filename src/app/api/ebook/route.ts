@@ -1,23 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { CONSENT_TEXT, CONSENT_VERSION, EBOOK_PDF_URL, EMAIL_RE } from "@/lib/ebook";
 import { KIT_TAGS, subscribeToKit } from "@/lib/kit";
+import { createRateLimiter } from "@/lib/rateLimit";
 
 // Zapis na newsletter (Kit) w zamian za ebook "Badania hormonalne".
 // Zgoda marketingowa jest warunkiem pobrania (decyzja 2026-11-18). Klucz Kit nigdy nie trafia do przeglądarki.
 
 // Prosty limit prób na instancję (ochrona przed zalewem zgłoszeń z jednego adresu IP).
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const attempts = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-    const now = Date.now();
-    const recent = (attempts.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-    recent.push(now);
-    attempts.set(ip, recent);
-    if (attempts.size > 5000) attempts.clear();
-    return recent.length > MAX_PER_WINDOW;
-}
+const rateLimited = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 5 });
 
 export async function POST(request: NextRequest) {
     let body: { email?: unknown; consent?: unknown; website?: unknown };

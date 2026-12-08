@@ -7,6 +7,8 @@ const API_URL = "https://api.kit.com/v4";
 
 export const KIT_TAGS = {
     ebookBadaniaHormonalne: Number(process.env.KIT_EBOOK_TAG_ID ?? 26104791),
+    // Tag "glow-gwiazdka-2026" (utworzony przez API 2026-12-08): lista programu GLOW! na Gwiazdkę.
+    glowGwiazdka: Number(process.env.KIT_GLOW_TAG_ID ?? 27041191),
 } as const;
 
 export type KitSubscribeInput = {

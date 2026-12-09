@@ -8,8 +8,10 @@ import { GLOW_CONSENT_TEXT, GLOW_GROUP_URL, GLOW_START_LABEL } from "@/lib/glow"
 type Status = "form" | "sending" | "done";
 
 /**
- * Zapis na listę "GLOW! na Gwiazdkę" (Kit przez /api/gwiazdka). Po zapisie, w miejscu
- * formularza: "Jesteś na liście!" i przycisk do grupy na Facebooku (treść od Klaudii).
+ * Zapis na listę "GLOW! na Gwiazdkę" (Kit przez /api/gwiazdka). Po zapisie, w miejscu formularza:
+ * - nowa osoba (pending): "sprawdź skrzynkę i potwierdź zapis", link do grupy przychodzi w mailu z Kit;
+ * - osoba już potwierdzona wcześniej: "Jesteś na liście!" (treść od Klaudii).
+ * W obu wariantach przycisk do grupy jest też na ekranie, na wypadek gdyby mail nie dotarł.
  */
 export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { header?: React.ReactNode; ctaLabel?: string }) {
     const [status, setStatus] = useState<Status>("form");
@@ -18,6 +20,7 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
     const [website, setWebsite] = useState(""); // pole-pułapka na boty
     const [error, setError] = useState<string | null>(null);
     const [groupUrl, setGroupUrl] = useState(GLOW_GROUP_URL);
+    const [pending, setPending] = useState(false);
 
     const canSubmit = EMAIL_RE.test(email.trim()) && consent && status !== "sending";
 
@@ -39,6 +42,7 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
                 return;
             }
             if (typeof json.groupUrl === "string") setGroupUrl(json.groupUrl);
+            setPending(json.pending === true);
             setStatus("done");
             // Analityka ładuje się tylko po zgodzie na cookies, więc bez zgody te wywołania nic nie robią.
             window.gtag?.("event", "generate_lead", { lead_source: "glow_gwiazdka" });
@@ -50,16 +54,34 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
     }
 
     if (status === "done") {
-        // Nagłówek "Zapisz się na listę" znika: zostaje samo potwierdzenie i krok z grupą.
+        // Nagłówek "Zapisz się na listę" znika: zostaje potwierdzenie (albo prośba o potwierdzenie maila) i krok z grupą.
         return (
             <div role="status" className="text-center">
-                <p className="font-serif font-bold text-3xl md:text-4xl text-primary-green">
-                    Jesteś na liście! <span aria-hidden="true">🎄</span>
-                </p>
-                <p className="text-text-dark/75 md:text-lg leading-relaxed mt-4 max-w-lg mx-auto">
-                    Ostatni krok: dołącz do naszej grupy na Facebooku. To tam przed startem {GLOW_START_LABEL} podam wszystkie
-                    informacje o programie GLOW! na Gwiazdkę.
-                </p>
+                {pending ? (
+                    <>
+                        <p className="font-serif font-bold text-3xl md:text-4xl text-primary-green">
+                            Sprawdź skrzynkę! <span aria-hidden="true">🎄</span>
+                        </p>
+                        <p className="text-text-dark/75 md:text-lg leading-relaxed mt-4 max-w-lg mx-auto">
+                            Wysłałam Ci maila na <strong className="text-text-dark break-all">{email.trim()}</strong>. Kliknij w nim
+                            przycisk potwierdzenia, a dostaniesz link do naszej grupy na Facebooku. To tam przed startem{" "}
+                            {GLOW_START_LABEL} podam wszystkie informacje o programie GLOW! na Gwiazdkę.
+                        </p>
+                        <p className="text-sm text-text-dark/60 leading-relaxed mt-3 max-w-lg mx-auto">
+                            Nie widzisz maila? Zajrzyj do zakładki Oferty lub do spamu. Do grupy możesz też dołączyć od razu:
+                        </p>
+                    </>
+                ) : (
+                    <>
+                        <p className="font-serif font-bold text-3xl md:text-4xl text-primary-green">
+                            Jesteś na liście! <span aria-hidden="true">🎄</span>
+                        </p>
+                        <p className="text-text-dark/75 md:text-lg leading-relaxed mt-4 max-w-lg mx-auto">
+                            Ostatni krok: dołącz do naszej grupy na Facebooku. To tam przed startem {GLOW_START_LABEL} podam
+                            wszystkie informacje o programie GLOW! na Gwiazdkę.
+                        </p>
+                    </>
+                )}
                 <a
                     href={groupUrl}
                     target="_blank"

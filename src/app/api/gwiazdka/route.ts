@@ -6,8 +6,9 @@ import { createRateLimiter } from "@/lib/rateLimit";
 
 // Zapis na listę programu "GLOW! na Gwiazdkę" (Kit: formularz 12-2026 GLOW z double opt-in + tag
 // glow-gwiazdka-2026). Nowa osoba dostaje z Kit mail potwierdzający z linkiem do grupy na Facebooku
-// (pending: true). Osoba już potwierdzona wcześniej (np. z ebooka) maila może nie dostać, dlatego
-// link do grupy zawsze wraca też w odpowiedzi. Klucz Kit nigdy nie trafia do przeglądarki.
+// (pending: true) i tylko tą drogą, po potwierdzeniu. Osoba już potwierdzona wcześniej (np. z ebooka)
+// nie dostanie maila potwierdzającego, więc tylko dla niej link wraca w odpowiedzi i jest na ekranie.
+// Klucz Kit nigdy nie trafia do przeglądarki.
 
 const rateLimited = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 5 });
 
@@ -21,7 +22,7 @@ export async function POST(request: NextRequest) {
 
     // Pole-pułapka niewidoczne dla ludzi: wypełnione = bot. Udajemy sukces, nic nie zapisujemy.
     if (typeof body.website === "string" && body.website.trim() !== "") {
-        return NextResponse.json({ ok: true, pending: true, groupUrl: GLOW_GROUP_URL });
+        return NextResponse.json({ ok: true, pending: true });
     }
 
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -51,5 +52,8 @@ export async function POST(request: NextRequest) {
     if (result === "error") {
         return NextResponse.json({ error: "Nie udało się zapisać. Spróbuj ponownie za chwilę." }, { status: 502 });
     }
-    return NextResponse.json({ ok: true, pending: result === "pending_confirmation", groupUrl: GLOW_GROUP_URL });
+    if (result === "pending_confirmation") {
+        return NextResponse.json({ ok: true, pending: true });
+    }
+    return NextResponse.json({ ok: true, pending: false, groupUrl: GLOW_GROUP_URL });
 }

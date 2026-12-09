@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useState } from "react";
 import { EMAIL_RE } from "@/lib/ebook";
-import { GLOW_CONSENT_TEXT, GLOW_GROUP_URL, GLOW_START_LABEL } from "@/lib/glow";
+import { GLOW_CONSENT_TEXT, GLOW_START_LABEL } from "@/lib/glow";
 
 type Status = "form" | "sending" | "done";
 
 /**
  * Zapis na listę "GLOW! na Gwiazdkę" (Kit przez /api/gwiazdka). Po zapisie, w miejscu formularza:
- * - nowa osoba (pending): "sprawdź skrzynkę i potwierdź zapis", link do grupy przychodzi w mailu z Kit;
- * - osoba już potwierdzona wcześniej: "Jesteś na liście!" (treść od Klaudii).
- * W obu wariantach przycisk do grupy jest też na ekranie, na wypadek gdyby mail nie dotarł.
+ * - nowa osoba (pending): "sprawdź skrzynkę i potwierdź zapis"; link do grupy TYLKO w mailu z Kit,
+ *   po potwierdzeniu (bez przycisku na ekranie);
+ * - osoba już potwierdzona wcześniej (Kit nie wyśle jej maila potwierdzającego): "Jesteś na liście!"
+ *   (treść od Klaudii) i przycisk do grupy, link przychodzi w odpowiedzi API.
  */
 export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { header?: React.ReactNode; ctaLabel?: string }) {
     const [status, setStatus] = useState<Status>("form");
@@ -19,7 +20,7 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
     const [consent, setConsent] = useState(false);
     const [website, setWebsite] = useState(""); // pole-pułapka na boty
     const [error, setError] = useState<string | null>(null);
-    const [groupUrl, setGroupUrl] = useState(GLOW_GROUP_URL);
+    const [groupUrl, setGroupUrl] = useState<string | null>(null);
     const [pending, setPending] = useState(false);
 
     const canSubmit = EMAIL_RE.test(email.trim()) && consent && status !== "sending";
@@ -41,7 +42,7 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
                 setStatus("form");
                 return;
             }
-            if (typeof json.groupUrl === "string") setGroupUrl(json.groupUrl);
+            setGroupUrl(typeof json.groupUrl === "string" ? json.groupUrl : null);
             setPending(json.pending === true);
             setStatus("done");
             // Analityka ładuje się tylko po zgodzie na cookies, więc bez zgody te wywołania nic nie robią.
@@ -68,7 +69,7 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
                             {GLOW_START_LABEL} podam wszystkie informacje o programie GLOW! na Gwiazdkę.
                         </p>
                         <p className="text-sm text-text-dark/60 leading-relaxed mt-3 max-w-lg mx-auto">
-                            Nie widzisz maila? Zajrzyj do zakładki Oferty lub do spamu. Do grupy możesz też dołączyć od razu:
+                            Nie widzisz maila? Zajrzyj do zakładki Oferty lub do spamu.
                         </p>
                     </>
                 ) : (
@@ -82,17 +83,19 @@ export default function GlowSignup({ header, ctaLabel = "Zapisuję się" }: { he
                         </p>
                     </>
                 )}
-                <a
-                    href={groupUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => window.gtag?.("event", "join_group", { group: "opanujhormony" })}
-                    className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-accent-pink px-8 py-4 font-bold text-text-dark shadow-soft hover:brightness-95 hover:shadow-card active:scale-[0.98] transition-all duration-300"
-                >
-                    <FacebookIcon />
-                    Dołączam do grupy
-                    <span aria-hidden="true">→</span>
-                </a>
+                {!pending && groupUrl ? (
+                    <a
+                        href={groupUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => window.gtag?.("event", "join_group", { group: "opanujhormony" })}
+                        className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-accent-pink px-8 py-4 font-bold text-text-dark shadow-soft hover:brightness-95 hover:shadow-card active:scale-[0.98] transition-all duration-300"
+                    >
+                        <FacebookIcon />
+                        Dołączam do grupy
+                        <span aria-hidden="true">→</span>
+                    </a>
+                ) : null}
             </div>
         );
     }

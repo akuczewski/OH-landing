@@ -12,7 +12,7 @@ import { GLOW_NAME, GLOW_PATH, GLOW_SIGNUP_DEADLINE_LABEL, GLOW_START_LABEL } fr
 //
 // !!! TEKSTY TYMCZASOWE: czekamy na treść od Klaudii (do podmiany w stałych poniżej i w sekcjach).
 // Zdjęcia w public/program-glow/: hero, twarz, wypryski = oryginały od Klaudii (2026-12-24);
-// klaudia = kadr z nowy-landing/klaudia-hero.jpg; grupa = Pexels 3926318; sylwetka = WYCIĘTA Z PROJEKTU (niska rozdzielczość, do podmiany na oryginały).
+// klaudia = kadr z nowy-landing/klaudia-hero.jpg; grupa = Pexels 3926318; brzuch = Pexels 5938362.
 
 const DESCRIPTION =
     "Bezpłatne 7-dniowe wyzwanie z Klaudią Kubrak: zacznij nowy rok od hormonów, a nie od kolejnej diety. Kilkanaście minut dziennie, zamknięta grupa i wsparcie ekspertek. Start 7 stycznia.";
@@ -223,7 +223,7 @@ export default function ProgramGlowPage() {
                 {/* Zaraz po świętach */}
                 <section className="bg-white py-20 px-6">
                     <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
-                        {/* Sylwetka wycięta z projektu (niska rozdzielczość), do podmiany na oryginał. */}
+                        {/* brzuch.jpg: Pexels (darmowe użycie komercyjne) https://www.pexels.com/photo/woman-suffering-from-a-stomach-pain-5938362/ */}
                         <div className="order-last lg:order-first grid grid-cols-2 gap-3 max-w-lg w-full mx-auto">
                             <div className="relative row-span-2 overflow-hidden rounded-3xl">
                                 <Image src="/program-glow/wypryski.jpg" alt="Skóra z wypryskami na policzku i szyi" fill sizes="(min-width: 1024px) 15rem, 45vw" className="object-cover" />
@@ -238,7 +238,7 @@ export default function ProgramGlowPage() {
                             </div>
                             <div className="relative overflow-hidden rounded-3xl">
                                 <div className="relative aspect-square">
-                                    <Image src="/program-glow/sylwetka.jpg" alt="Wzdęty brzuch" fill sizes="(min-width: 1024px) 15rem, 45vw" className="object-cover" />
+                                    <Image src="/program-glow/brzuch.jpg" alt="Kobieta leżąca na kanapie z rękami na brzuchu" fill sizes="(min-width: 1024px) 15rem, 45vw" className="object-cover" />
                                 </div>
                                 <Tag>Wzdęty brzuch</Tag>
                             </div>

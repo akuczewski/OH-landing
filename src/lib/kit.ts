@@ -7,14 +7,16 @@ const API_URL = "https://api.kit.com/v4";
 
 export const KIT_TAGS = {
     ebookBadaniaHormonalne: Number(process.env.KIT_EBOOK_TAG_ID ?? 26104791),
-    // Tag "glow-gwiazdka-2026" (utworzony przez API 2026-12-08): lista programu GLOW! na Gwiazdkę.
-    glowGwiazdka: Number(process.env.KIT_GLOW_TAG_ID ?? 27041191),
+    // Program Glow (/program-glow). Tag "glow-gwiazdka-2026" (utworzony przez API 2026-12-08) z edycji
+    // grudniowej; DO DECYZJI: osobny tag na edycję styczniową (wtedy KIT_GLOW_TAG_ID w env).
+    glow: Number(process.env.KIT_GLOW_TAG_ID ?? 27041191),
 } as const;
 
 export const KIT_FORMS = {
     // Formularz "12-2026 GLOW" (double opt-in, utworzony w Kit 2026-12-09). Dodanie do niego wysyła
     // mail potwierdzający, w którym jest link do grupy na Facebooku.
-    glowGwiazdka: Number(process.env.KIT_GLOW_FORM_ID ?? 10307406),
+    // DO DECYZJI: nowy formularz Kit na edycję styczniową (wtedy KIT_GLOW_FORM_ID w env).
+    glow: Number(process.env.KIT_GLOW_FORM_ID ?? 10307406),
 } as const;
 
 export type KitSubscribeInput = {

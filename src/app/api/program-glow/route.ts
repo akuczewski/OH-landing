@@ -4,8 +4,8 @@ import { GLOW_CONSENT_TEXT, GLOW_CONSENT_VERSION, GLOW_GROUP_URL } from "@/lib/g
 import { KIT_FORMS, KIT_TAGS, subscribeToKit } from "@/lib/kit";
 import { createRateLimiter } from "@/lib/rateLimit";
 
-// Zapis na listę programu "GLOW! na Gwiazdkę" (Kit: formularz 12-2026 GLOW z double opt-in + tag
-// glow-gwiazdka-2026). Nowa osoba dostaje z Kit mail potwierdzający z linkiem do grupy na Facebooku
+// Zapis na listę programu "Hormonalny Glow Up" (Kit: formularz z double opt-in + tag, patrz KIT_FORMS /
+// KIT_TAGS w lib/kit.ts). Nowa osoba dostaje z Kit mail potwierdzający z linkiem do grupy na Facebooku
 // (pending: true) i tylko tą drogą, po potwierdzeniu. Osoba już potwierdzona wcześniej (np. z ebooka)
 // nie dostanie maila potwierdzającego, więc tylko dla niej link wraca w odpowiedzi i jest na ekranie.
 // Klucz Kit nigdy nie trafia do przeglądarki.
@@ -40,10 +40,10 @@ export async function POST(request: NextRequest) {
 
     const result = await subscribeToKit({
         email,
-        tagId: KIT_TAGS.glowGwiazdka,
-        formId: KIT_FORMS.glowGwiazdka,
+        tagId: KIT_TAGS.glow,
+        formId: KIT_FORMS.glow,
         consent: `tak | ${new Date().toISOString()} | ${GLOW_CONSENT_VERSION} | ${GLOW_CONSENT_TEXT}`,
-        source: "landing: GLOW! na Gwiazdkę",
+        source: "landing: Hormonalny Glow Up",
     });
 
     if (result === "invalid_email") {

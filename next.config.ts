@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
       { source: "/baza-wiedzy/artykuly", destination: "/baza-wiedzy?typ=artykuly", permanent: false },
       { source: "/baza-wiedzy/przepisy", destination: "/baza-wiedzy?typ=przepisy", permanent: false },
       { source: "/przepisy", destination: "/baza-wiedzy?typ=przepisy", permanent: false },
+      // Kampania Glow: /gwiazdka (edycja grudniowa) zastąpiona przez /program-glow. Linki z postów i
+      // maili oraz przekierowanie po potwierdzeniu w Kit (stary adres) trafiają na nowe strony.
+      { source: "/gwiazdka", destination: "/program-glow", permanent: false },
+      { source: "/gwiazdka/potwierdzone", destination: "/program-glow/potwierdzone", permanent: false },
     ];
   },
 };

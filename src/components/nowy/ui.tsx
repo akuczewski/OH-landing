@@ -9,8 +9,9 @@ export function Pill({ children, tone = "pink", className = "" }: { children: Re
 }
 
 /** Część nagłówka w kursywie i drugim kolorze, jak na makiecie. */
-export function Accent({ children, tone = "green" }: { children: React.ReactNode; tone?: "green" | "pink" }) {
-    return <em className={tone === "pink" ? "text-accent-pink" : "text-secondary-green"}>{children}</em>;
+export function Accent({ children, tone = "green" }: { children: React.ReactNode; tone?: "green" | "pink" | "deep" }) {
+    const color = tone === "pink" ? "text-accent-pink" : tone === "deep" ? "text-accent-pink-deep" : "text-secondary-green";
+    return <em className={color}>{children}</em>;
 }
 
 export function CheckIcon({ className = "w-4 h-4" }: { className?: string }) {

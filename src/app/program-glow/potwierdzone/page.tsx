@@ -4,29 +4,29 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import GlowGroupButton from "@/components/campaign/GlowGroupButton";
 import { Accent, Pill } from "@/components/nowy/ui";
-import { GLOW_START_LABEL } from "@/lib/glow";
+import { GLOW_NAME, GLOW_START_LABEL } from "@/lib/glow";
 
-// Strona po kliknięciu "potwierdź zapis" w mailu z Kit (formularz 12-2026 GLOW, double opt-in).
+// Strona po kliknięciu "potwierdź zapis" w mailu z Kit (formularz programu Glow, double opt-in).
 // Kit przekierowuje tu po potwierdzeniu (ustawienie formularza w Kit), więc link do grupy dostaje
 // osoba z potwierdzonym mailem, bez płatnej automatyzacji Kit. Poza indeksem i sitemapą.
 
 export const metadata: Metadata = {
-    title: "Zapis potwierdzony: GLOW! na Gwiazdkę",
+    title: `Zapis potwierdzony: ${GLOW_NAME}`,
     robots: { index: false, follow: false },
 };
 
-export default function GwiazdkaPotwierdzonePage() {
+export default function ProgramGlowPotwierdzonePage() {
     return (
         <div className="min-h-screen bg-cream text-text-dark font-sans selection:bg-accent-pink selection:text-text-dark">
             <Navbar />
             <main className="pt-32 pb-24 px-6 min-h-[70vh]">
                 <div className="max-w-2xl mx-auto rounded-[2rem] bg-white p-7 md:p-12 shadow-card ring-1 ring-black/[0.04] text-center">
-                    <Pill>GLOW! na Gwiazdkę</Pill>
+                    <Pill>{GLOW_NAME}</Pill>
                     <h1 className="mt-5 font-serif font-bold text-3xl md:text-[2.75rem] leading-tight tracking-tight text-primary-green">
-                        Zapis <Accent>potwierdzony</Accent>! <span aria-hidden="true">🎄</span>
+                        Zapis <Accent>potwierdzony</Accent>! <span aria-hidden="true">✨</span>
                     </h1>
                     <p className="text-text-dark/75 md:text-lg leading-relaxed mt-5 max-w-lg mx-auto">
-                        Dziękuję, jesteś na liście programu GLOW! na Gwiazdkę. Ostatni krok: dołącz do naszej grupy na Facebooku.
+                        Dziękuję, jesteś na liście programu {GLOW_NAME}. Ostatni krok: dołącz do naszej grupy na Facebooku.
                         To tam przed startem {GLOW_START_LABEL} podam wszystkie informacje o programie.
                     </p>
                     <GlowGroupButton source="confirmed" />
